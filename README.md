@@ -55,15 +55,15 @@ segments:
 
 `scenarios.yaml` holds the phrases, the pause sweeps, the latency budgets and `turn_detection_overrides`. Use the overrides to A/B a setting, for example `{"silence_duration_ms": 900}`, against the server defaults.
 
-## First observations (sandbox validation, 2 vCPU, before the first CI run)
+## First CI run (2026-12-01, GitHub-hosted runner, 4 vCPU, CPU only)
 
-These are single runs, so treat them as observations rather than benchmarks.
+All 9 gates passed; the 2 latency runs are reported, not judged ([report](results/LATEST.md)). This was a single run with a synthetic caller, so read it as observations, not a benchmark.
 
-- **Smart Turn did its job on the hesitation.** At the pause after "I'd like to move my dentist appointment to…", it scored the turn *incomplete* (p = 0.36) and held for up to 2 s instead of answering. After "…Thursday afternoon, please" it scored *complete* (p = 0.98). All four hesitation pauses (300 to 1200 ms) passed.
-- **The reopen window handled the self-correction.** "Book a table for two at seven." really is a complete sentence, and Smart Turn scored it that way (p = 0.96). The 800 ms speculative-reopen grace is what let "Actually, make it four people" merge into the same turn, with the half-built answer thrown away.
-- **Turn-taking depends on how fast the stack is.** A 1.5 s pause after a complete sentence was still merged with the correction, because the slow CPU stack had not started answering, and an unanswered turn stays reopenable. A faster stack would already have been speaking. Speed changes behaviour, not just latency.
-- **Barge-in was handled correctly.** The agent noticed the interruption about 0.5 s after the caller started, and no agent audio arrived after that. Its history was trimmed to the 53 characters the caller actually heard ("Once upon a time, there was a lighthouse keeper named"), out of 476 generated. The next answer ("Two plus two equals four.") was built on what was heard.
-- **CPU latency is reported but not judged.** On 2 vCPU it took 11 to 13 s from the end of speech to the first audio (STT about 2 s, LLM about 5 to 7 s, TTS about 3 s). The client's own measurement matched the server's `e2e` figure to within about 15 ms.
+- **Smart Turn handled the hesitation.** At the pause after "I'd like to move my dentist appointment to…", it scored the turn *incomplete* (p = 0.33) in all four runs and held for up to 2 s instead of answering. After "…Thursday afternoon, please" it scored *complete* (p ≈ 0.98). Each decision took 35 to 80 ms on CPU.
+- **The reopen window handled the self-correction.** "Book a table for two at seven." really is a complete sentence, and Smart Turn scored it that way (p ≈ 0.96). The 800 ms speculative-reopen grace is what let "Actually, make it four people" merge into the same turn.
+- **Turn-taking depends on how fast the stack is.** A 1.5 s pause, which is longer than the reopen window, still merged, because the CPU stack had not started answering and an unanswered turn stays reopenable. A faster stack would already have been speaking. Speed changes behaviour, not just latency.
+- **Barge-in was handled correctly.** The agent noticed the interruption 384 ms after the caller started, and no agent audio arrived after that. Its history was trimmed to the 53 characters the caller actually heard ("Once upon a time, there was a lighthouse keeper named"), out of 476 generated. The next answer ("Two plus two equals four.") was built on what was heard.
+- **CPU latency is reported but not judged.** It took about 6 s from the end of speech to the first audio (STT 1.2 s, LLM to first TTS input 2.4 s, TTS first audio 1.5 s). The client's own measurement matched the server's `e2e` figure to within 5 ms.
 
 ## Point it at another endpoint
 

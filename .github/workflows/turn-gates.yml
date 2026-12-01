@@ -56,10 +56,15 @@ jobs:
           python-version: "3.12"
           cache: pip
 
-      - name: System packages
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends espeak-ng ffmpeg libsndfile1
+      - name: ffmpeg (only when phone recordings need converting)
+        run: |
+          if ls fixtures/*.m4a fixtures/*.mp3 fixtures/*.ogg fixtures/*.webm > /dev/null 2>&1 && ! command -v ffmpeg > /dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          else
+            echo "Not needed"
+          fi
 
-      - name: Extra swap (private-repo runners have ~7 GB RAM; the CPU stack peaks near 6 GB)
+      - name: Extra swap (safety margin; the CPU stack peaks near 6 GB)
         run: |
           sudo fallocate -l 8G /mnt/turnlab.swap && sudo chmod 600 /mnt/turnlab.swap
           sudo mkswap /mnt/turnlab.swap > /dev/null && sudo swapon /mnt/turnlab.swap
