@@ -1,0 +1,133 @@
+name: Turn-taking gates
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["results/**", "**.md"]
+  workflow_dispatch:
+    inputs:
+      stt:
+        description: "Speech-to-text backend"
+        type: choice
+        options: [faster-whisper, parakeet-tdt]
+        default: faster-whisper
+      llm:
+        description: "LLM (Hugging Face id, runs on CPU via Transformers)"
+        default: "Qwen/Qwen2.5-0.5B-Instruct"
+      only:
+        description: "Only these scenario ids, space separated (blank = all)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: turn-gates
+  cancel-in-progress: false
+
+jobs:
+  unit:
+    name: Gate logic (unit tests)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: python -m pytest -q tests
+
+  gates:
+    name: Gates against HF speech-to-speech (CPU)
+    needs: unit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      STT: ${{ inputs.stt || 'faster-whisper' }}
+      LLM: ${{ inputs.llm || 'Qwen/Qwen2.5-0.5B-Instruct' }}
+      ONLY: ${{ inputs.only || '' }}
+      HF_HUB_DISABLE_PROGRESS_BARS: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: System packages
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends espeak-ng ffmpeg libsndfile1
+
+      - name: Extra swap (private-repo runners have ~7 GB RAM; the CPU stack peaks near 6 GB)
+        run: |
+          sudo fallocate -l 8G /mnt/turnlab.swap && sudo chmod 600 /mnt/turnlab.swap
+          sudo mkswap /mnt/turnlab.swap > /dev/null && sudo swapon /mnt/turnlab.swap
+          free -h
+
+      - name: Cache models
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/torch/hub
+            ~/nltk_data
+            .cache/caller
+          key: models-v1-${{ env.STT }}-${{ env.LLM }}-${{ hashFiles('scenarios.yaml') }}
+          restore-keys: models-v1-${{ env.STT }}-${{ env.LLM }}-
+
+      - name: Install (CPU-only torch, then the agent and harness)
+        run: |
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install "qwentts-cpp-python==0.3.1+cpu" \
+            -f https://huggingface.co/datasets/andito/qwentts-cpp-python-wheels/tree/main/whl/cpu
+          pip install -r requirements.txt
+
+      - name: Synthesize the caller's voice
+        run: python -m turnlab synth
+
+      - name: Start the voice agent
+        run: |
+          mkdir -p results/latest
+          nohup bash scripts/start_agent.sh > results/latest/server.log 2>&1 &
+          for i in $(seq 1 120); do
+            if grep -q "Uvicorn running" results/latest/server.log; then echo "Agent ready after $((i*10))s"; exit 0; fi
+            if ! pgrep -f "speech-to-speech serve" > /dev/null; then echo "Agent exited"; tail -60 results/latest/server.log; exit 1; fi
+            sleep 10
+          done
+          echo "Agent not ready after 20 minutes"; tail -60 results/latest/server.log; exit 1
+
+      - name: Run the gates
+        run: |
+          STACK="STT ${STT} · LLM ${LLM} (CPU) · TTS Kokoro-82M · Silero VAD + Smart Turn v3.2 · speech-to-speech main@4343cdd · GitHub-hosted runner, $(nproc) vCPU"
+          ARGS=(--label "github-actions-cpu" --stack "$STACK" --out results/latest)
+          if [ -n "$ONLY" ]; then ARGS+=(--only $ONLY); fi
+          python -m turnlab run "${ARGS[@]}"
+
+      - name: Job summary
+        if: always()
+        run: |
+          if [ -f results/latest/report.md ]; then cat results/latest/report.md >> "$GITHUB_STEP_SUMMARY"; \
+          else echo "No report produced - see the server.log artifact." >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Upload report, traces and server log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: turn-gates-${{ github.run_number }}
+          path: results/latest/
+          retention-days: 30
+
+      - name: Save the report in the repo
+        if: success() && github.ref == 'refs/heads/main'
+        run: |
+          stamp="$(date -u +%Y-%m-%d_%H%M)_${GITHUB_SHA::7}"
+          mkdir -p results/history
+          cp results/latest/report.md results/LATEST.md
+          cp results/latest/report.md "results/history/${stamp}.md"
+          cp results/latest/report.json "results/history/${stamp}.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/LATEST.md results/history
+          git commit -m "Turn-gates report ${stamp} [skip ci]" || exit 0
+          git pull --rebase --autostash -q && git push

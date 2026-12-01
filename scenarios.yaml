@@ -1,0 +1,76 @@
+# VoiceTurnLab scenarios
+#
+# Each scenario is played into a fresh Realtime session as if a person were
+# talking into a microphone (real-time pacing, continuous mic audio).
+#
+# Segment kinds:
+#   say:      text spoken by the synthetic caller (Kokoro TTS)
+#   wav:      your own recording (wav/mp3/m4a/ogg) - path relative to repo root
+#   pause_ms: silence inside the caller's speech
+#
+# Sweeps: "pauses_ms" expands one scenario into one run per pause value.
+# The pause replaces the {pause} placeholder segment.
+
+caller:
+  voice: am_michael        # Kokoro voice for the synthetic caller
+  lang_code: a             # a = American English
+  speed: 1.0
+
+session:
+  instructions: >-
+    You are a concise, friendly voice assistant. Reply in one or two short
+    sentences unless the user asks for a story.
+  # Leave turn_detection at the server defaults - that is what we are testing.
+  # Add overrides here to A/B a setting, e.g. {"silence_duration_ms": 900}.
+  turn_detection_overrides: {}
+
+budgets:
+  # Wall-clock budgets in milliseconds. On CPU runners latency is reported
+  # but not enforced (see --enforce-latency).
+  first_audio_ms: 1200       # caller stops talking -> first agent audio
+  barge_in_detect_ms: 600    # caller starts interrupting -> server notices
+  stale_audio_ms: 250        # agent audio still arriving after it noticed
+
+scenarios:
+  # Gate 1: a pause is not a full stop.
+  - id: hesitation
+    gate: hesitation_hold
+    pauses_ms: [300, 600, 900, 1200]
+    segments:
+      - say: "I'd like to move my dentist appointment to"
+      - pause: "{pause}"
+      - say: "Thursday afternoon, please."
+    expect:
+      transcript_any: ["thursday"]
+
+  # Gate 2: a complete-sounding sentence, then a self-correction.
+  - id: self-correction
+    gate: self_correction
+    pauses_ms: [250, 500, 800, 1500]
+    segments:
+      - say: "Book a table for two at seven."
+      - pause: "{pause}"
+      - say: "Actually, make it four people."
+    expect:
+      transcript_any: ["four", "4"]
+
+  # Gate 3: the caller talks over the agent.
+  - id: barge-in
+    gate: barge_in
+    segments:
+      - say: "Tell me a long story about a lighthouse keeper and a storm."
+    interrupt:
+      after_played_ms: 2500   # interrupt once this much agent audio has "played"
+      segments:
+        - say: "Sorry, stop. What is two plus two?"
+    expect:
+      followup_any: ["four", "4"]
+
+  # Gate 4: a clean, complete question. Baseline latency.
+  - id: clean-question
+    gate: responsiveness
+    repeat: 2
+    segments:
+      - say: "What is the capital of France?"
+    expect:
+      answer_any: ["paris"]

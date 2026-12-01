@@ -1,0 +1,10 @@
+# Install CPU torch first (see the workflow), then:
+# speech-to-speech is pinned to a main-branch commit (2026-12-01): PyPI 1.1.0
+# does not yet support conversation.item.retrieve, which Gate 3 needs.
+speech-to-speech[kokoro,faster-whisper] @ git+https://github.com/huggingface/speech-to-speech@4343cddc726453dd970608049033e9e877afa826
+websockets>=14.0
+soundfile>=0.13.0
+soxr>=0.3.2
+numpy>=1.26
+PyYAML>=6,<7
+pytest>=8
