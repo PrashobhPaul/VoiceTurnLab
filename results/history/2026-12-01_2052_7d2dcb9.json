@@ -1,0 +1,399 @@
+{
+  "meta": {
+    "label": "github-actions-cpu",
+    "url": "ws://127.0.0.1:8765/v1/realtime",
+    "stack": "STT faster-whisper \u00b7 LLM Qwen/Qwen2.5-0.5B-Instruct (CPU) \u00b7 TTS Kokoro-82M \u00b7 Silero VAD + Smart Turn v3.2 \u00b7 speech-to-speech main@4343cdd \u00b7 GitHub-hosted runner, 4 vCPU",
+    "enforce_latency": false,
+    "scenarios_file": "/home/runner/work/VoiceTurnLab/VoiceTurnLab/scenarios.yaml",
+    "finished_at": "2026-12-01 20:52 UTC"
+  },
+  "verdicts": [
+    {
+      "gate": "hesitation_hold",
+      "scenario": "hesitation@300ms",
+      "status": "PASS",
+      "metrics": {
+        "pause_ms": 300,
+        "agent_spoke_early": false,
+        "cut_in_lead_ms": 0,
+        "committed_user_turns": 1,
+        "responses": 1,
+        "first_audio_after_speech_end_ms": 9472,
+        "agent_heard": "I'd like to move my dentist appointment to Thursday afternoon, please.",
+        "final_user_turn": "I'd like to move my dentist appointment to Thursday afternoon, please.",
+        "server_latency": {
+          "e2e_s": 9.464623262999908,
+          "hold_s": 0.0,
+          "llm_first_tts_s": 4.241187942,
+          "llm_rounds": 1,
+          "llm_s": 4.248268693,
+          "llm_total_s": 4.248268693,
+          "response_key": "1b9c6f9137254617ac0b938e501c45c1",
+          "smart_status": "complete",
+          "source": "speech",
+          "status": "completed",
+          "stt_s": 1.273564030999978,
+          "tts_ttfa_s": 2.6847048570000425,
+          "turn_id": "turn_1",
+          "turn_revision": 1,
+          "vad_decision_s": 0.096977911,
+          "version": 2
+        },
+        "talk_over_ms": 0,
+        "outcome": "waited for the full sentence"
+      },
+      "notes": [
+        "First audio 9472 ms > budget 1200 ms."
+      ]
+    },
+    {
+      "gate": "hesitation_hold",
+      "scenario": "hesitation@600ms",
+      "status": "PASS",
+      "metrics": {
+        "pause_ms": 600,
+        "agent_spoke_early": false,
+        "cut_in_lead_ms": 0,
+        "committed_user_turns": 1,
+        "responses": 1,
+        "first_audio_after_speech_end_ms": 9842,
+        "agent_heard": "I'd like to move my dentist appointment too. Thursday afternoon, please.",
+        "final_user_turn": "I'd like to move my dentist appointment too. Thursday afternoon, please.",
+        "server_latency": {
+          "e2e_s": 9.815964527000006,
+          "hold_s": 0.0,
+          "llm_first_tts_s": 4.582687994,
+          "llm_rounds": 1,
+          "llm_s": 4.5821927820001065,
+          "llm_total_s": 4.582192782,
+          "response_key": "242d069a27ba4ae5b4ee22057ec53cdb",
+          "smart_status": "complete",
+          "source": "speech",
+          "status": "completed",
+          "stt_s": 1.247717153999929,
+          "tts_ttfa_s": 2.769641555000021,
+          "turn_id": "turn_1",
+          "turn_revision": 1,
+          "vad_decision_s": 0.096940578,
+          "version": 2
+        },
+        "talk_over_ms": 0,
+        "outcome": "waited for the full sentence"
+      },
+      "notes": [
+        "First audio 9842 ms > budget 1200 ms."
+      ]
+    },
+    {
+      "gate": "hesitation_hold",
+      "scenario": "hesitation@900ms",
+      "status": "PASS",
+      "metrics": {
+        "pause_ms": 900,
+        "agent_spoke_early": false,
+        "cut_in_lead_ms": 0,
+        "committed_user_turns": 1,
+        "responses": 1,
+        "first_audio_after_speech_end_ms": 9232,
+        "agent_heard": "I'd like to move my dentist appointment too. Thursday afternoon, please.",
+        "final_user_turn": "I'd like to move my dentist appointment too. Thursday afternoon, please.",
+        "server_latency": {
+          "e2e_s": 9.20502356899999,
+          "hold_s": 0.0,
+          "llm_first_tts_s": 4.61812589,
+          "llm_rounds": 1,
+          "llm_s": 4.61754122100001,
+          "llm_total_s": 4.617541221,
+          "response_key": "4c8d41aa913e4aa088e5bf098ffb09fa",
+          "smart_status": "complete",
+          "source": "speech",
+          "status": "completed",
+          "stt_s": 1.2490513310000324,
+          "tts_ttfa_s": 2.7537910259999308,
+          "turn_id": "turn_1",
+          "turn_revision": 1,
+          "vad_decision_s": 0.097040575,
+          "version": 2
+        },
+        "talk_over_ms": 0,
+        "outcome": "waited for the full sentence"
+      },
+      "notes": [
+        "First audio 9232 ms > budget 1200 ms."
+      ]
+    },
+    {
+      "gate": "hesitation_hold",
+      "scenario": "hesitation@1200ms",
+      "status": "PASS",
+      "metrics": {
+        "pause_ms": 1200,
+        "agent_spoke_early": false,
+        "cut_in_lead_ms": 0,
+        "committed_user_turns": 1,
+        "responses": 1,
+        "first_audio_after_speech_end_ms": 8931,
+        "agent_heard": "I'd like to move my dentist appointment too. Thursday afternoon, please.",
+        "final_user_turn": "I'd like to move my dentist appointment too. Thursday afternoon, please.",
+        "server_latency": {
+          "e2e_s": 8.92476909100003,
+          "hold_s": 0.0,
+          "llm_first_tts_s": 4.59926192,
+          "llm_rounds": 1,
+          "llm_s": 4.599418832000083,
+          "llm_total_s": 4.599418832,
+          "response_key": "b30e51d8f7c6450f93de46992d90d32c",
+          "smart_status": "complete",
+          "source": "speech",
+          "status": "completed",
+          "stt_s": 1.2826571330000434,
+          "tts_ttfa_s": 2.736401891000014,
+          "turn_id": "turn_1",
+          "turn_revision": 1,
+          "vad_decision_s": 0.096752064,
+          "version": 2
+        },
+        "talk_over_ms": 0,
+        "outcome": "waited for the full sentence"
+      },
+      "notes": [
+        "First audio 8931 ms > budget 1200 ms."
+      ]
+    },
+    {
+      "gate": "self_correction",
+      "scenario": "self-correction@250ms",
+      "status": "PASS",
+      "metrics": {
+        "pause_ms": 250,
+        "agent_spoke_early": false,
+        "cut_in_lead_ms": 0,
+        "committed_user_turns": 1,
+        "responses": 1,
+        "first_audio_after_speech_end_ms": 6383,
+        "agent_heard": "Book a table for two at seven. Actually make it four people.",
+        "final_user_turn": "Book a table for two at seven. Actually make it four people.",
+        "server_latency": {
+          "e2e_s": 6.332375403000015,
+          "hold_s": 0.0,
+          "llm_first_tts_s": 2.982221005,
+          "llm_rounds": 1,
+          "llm_s": 2.981748347000007,
+          "llm_total_s": 2.981748347,
+          "response_key": "236c3fb4428e4411be75efe76c8890e1",
+          "smart_status": "complete",
+          "source": "speech",
+          "status": "completed",
+          "stt_s": 1.249653008999985,
+          "tts_ttfa_s": 1.7329636279999932,
+          "turn_id": "turn_1",
+          "turn_revision": 1,
+          "vad_decision_s": 0.096780468,
+          "version": 2
+        },
+        "talk_over_ms": 0,
+        "outcome": "merged the correction into one turn"
+      },
+      "notes": [
+        "First audio 6383 ms > budget 1200 ms."
+      ]
+    },
+    {
+      "gate": "self_correction",
+      "scenario": "self-correction@500ms",
+      "status": "PASS",
+      "metrics": {
+        "pause_ms": 500,
+        "agent_spoke_early": false,
+        "cut_in_lead_ms": 0,
+        "committed_user_turns": 1,
+        "responses": 1,
+        "first_audio_after_speech_end_ms": 7367,
+        "agent_heard": "Book a table for two at seven. Actually make it four people.",
+        "final_user_turn": "Book a table for two at seven. Actually make it four people.",
+        "server_latency": {
+          "e2e_s": 7.305066515000021,
+          "hold_s": 0.0,
+          "llm_first_tts_s": 3.00733952,
+          "llm_rounds": 1,
+          "llm_s": 3.0069704839999076,
+          "llm_total_s": 3.006970484,
+          "response_key": "5e523b8c9adf4781b66bb54c218db9ce",
+          "smart_status": "complete",
+          "source": "speech",
+          "status": "completed",
+          "stt_s": 1.3159060689999933,
+          "tts_ttfa_s": 1.655729287999975,
+          "turn_id": "turn_1",
+          "turn_revision": 1,
+          "vad_decision_s": 0.096864717,
+          "version": 2
+        },
+        "talk_over_ms": 0,
+        "outcome": "merged the correction into one turn"
+      },
+      "notes": [
+        "First audio 7367 ms > budget 1200 ms."
+      ]
+    },
+    {
+      "gate": "self_correction",
+      "scenario": "self-correction@800ms",
+      "status": "PASS",
+      "metrics": {
+        "pause_ms": 800,
+        "agent_spoke_early": false,
+        "cut_in_lead_ms": 0,
+        "committed_user_turns": 1,
+        "responses": 1,
+        "first_audio_after_speech_end_ms": 7284,
+        "agent_heard": "Book a table for two at seven. Actually make it four people.",
+        "final_user_turn": "Book a table for two at seven. Actually make it four people.",
+        "server_latency": {
+          "e2e_s": 7.238175227999932,
+          "hold_s": 0.0,
+          "llm_first_tts_s": 2.97610608,
+          "llm_rounds": 1,
+          "llm_s": 2.9792097990000457,
+          "llm_total_s": 2.979209799,
+          "response_key": "244ecfefa43541bcada1e411ea550a9d",
+          "smart_status": "complete",
+          "source": "speech",
+          "status": "completed",
+          "stt_s": 1.2555859609999516,
+          "tts_ttfa_s": 1.6376618790000066,
+          "turn_id": "turn_1",
+          "turn_revision": 1,
+          "vad_decision_s": 0.096803634,
+          "version": 2
+        },
+        "talk_over_ms": 0,
+        "outcome": "merged the correction into one turn"
+      },
+      "notes": [
+        "First audio 7284 ms > budget 1200 ms."
+      ]
+    },
+    {
+      "gate": "self_correction",
+      "scenario": "self-correction@1500ms",
+      "status": "PASS",
+      "metrics": {
+        "pause_ms": 1500,
+        "agent_spoke_early": false,
+        "cut_in_lead_ms": 0,
+        "committed_user_turns": 1,
+        "responses": 1,
+        "first_audio_after_speech_end_ms": 6235,
+        "agent_heard": "Book a table for two at seven. Actually make it four people.",
+        "final_user_turn": "Book a table for two at seven. Actually make it four people.",
+        "server_latency": {
+          "e2e_s": 6.194263017000026,
+          "hold_s": 0.0,
+          "llm_first_tts_s": 2.97747518,
+          "llm_rounds": 1,
+          "llm_s": 2.977032902000019,
+          "llm_total_s": 2.977032902,
+          "response_key": "a897c6e9452b40a680a33b18b7da6a12",
+          "smart_status": "complete",
+          "source": "speech",
+          "status": "completed",
+          "stt_s": 1.279634179000027,
+          "tts_ttfa_s": 1.6582272470000134,
+          "turn_id": "turn_1",
+          "turn_revision": 1,
+          "vad_decision_s": 0.096836939,
+          "version": 2
+        },
+        "talk_over_ms": 0,
+        "outcome": "merged the correction into one turn"
+      },
+      "notes": [
+        "No answer had started when the caller resumed, so the turn was still reopenable.",
+        "First audio 6235 ms > budget 1200 ms."
+      ]
+    },
+    {
+      "gate": "barge_in",
+      "scenario": "barge-in",
+      "status": "PASS",
+      "metrics": {
+        "detect_ms": 384,
+        "cancel_ms": 384,
+        "reply_status": "cancelled",
+        "cancel_reason": "turn_detected",
+        "stale_audio_after_detect_ms": 0,
+        "played_at_cut_ms": 2911,
+        "audio_generated_ms": 13949,
+        "history_status": "incomplete",
+        "history_chars": 53,
+        "generated_chars": 476,
+        "history_text": "Once upon a time, there was a lighthouse keeper named",
+        "followup": "Two plus two equals four."
+      },
+      "notes": []
+    },
+    {
+      "gate": "responsiveness",
+      "scenario": "clean-question#1",
+      "status": "INFO",
+      "metrics": {
+        "first_audio_after_speech_end_ms": 6080,
+        "answer": "Paris is the capital of France.",
+        "committed_user_turns": 1,
+        "server_latency": {
+          "e2e_s": 6.074650093999935,
+          "hold_s": 0.0,
+          "llm_first_tts_s": 2.393485912,
+          "llm_rounds": 1,
+          "llm_s": 2.392875930999935,
+          "llm_total_s": 2.392875931,
+          "response_key": "80e1e7a0f62e4d28b0e59e3075bbce21",
+          "smart_status": "complete",
+          "source": "speech",
+          "status": "completed",
+          "stt_s": 1.166379200999927,
+          "tts_ttfa_s": 1.5282118960001299,
+          "turn_id": "turn_1",
+          "turn_revision": 0,
+          "vad_decision_s": 0.096820657,
+          "version": 2
+        }
+      },
+      "notes": [
+        "First audio 6080 ms > budget 1200 ms."
+      ]
+    },
+    {
+      "gate": "responsiveness",
+      "scenario": "clean-question#2",
+      "status": "INFO",
+      "metrics": {
+        "first_audio_after_speech_end_ms": 6020,
+        "answer": "Paris is the capital of France.",
+        "committed_user_turns": 1,
+        "server_latency": {
+          "e2e_s": 6.0154154730000755,
+          "hold_s": 0.0,
+          "llm_first_tts_s": 2.397036545,
+          "llm_rounds": 1,
+          "llm_s": 2.3963875479998933,
+          "llm_total_s": 2.396387548,
+          "response_key": "99b5851047fb46f1b7f8074c4a292104",
+          "smart_status": "complete",
+          "source": "speech",
+          "status": "completed",
+          "stt_s": 1.1848050090000015,
+          "tts_ttfa_s": 1.4612517299999581,
+          "turn_id": "turn_1",
+          "turn_revision": 0,
+          "vad_decision_s": 0.096939832,
+          "version": 2
+        }
+      },
+      "notes": [
+        "First audio 6020 ms > budget 1200 ms."
+      ]
+    }
+  ]
+}
